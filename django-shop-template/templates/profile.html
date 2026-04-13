@@ -1,0 +1,41 @@
+{% load static %}
+
+
+<div class="profile-container">
+    <section class="user-info">
+        <h1>{{ user.username }} profili</h1>
+        <p>Email: {{ user.email }}</p>
+        <p>A'zo bo'lgan sana: {{ user.date_joined|date:"d-M, Y" }}</p>
+    </section>
+
+    <hr>
+
+    <section class="my-products">
+        <h2>Mening mahsulotlarim</h2>
+        <div class="product-grid">
+            {% for product in my_products %}
+                <div class="card">
+                    <h3>{{ product.title }}</h3>
+                    <p>Narxi: {{ product.price }} $</p>
+                </div>
+            {% empty %}
+                <p>Siz hali mahsulot joylamagansiz.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="saved-products">
+        <h2>Saqlangan mahsulotlar</h2>
+        <ul>
+            {% for item in saved_products %}
+                <li>
+                    <a href="#">{{ item.product.title }}</a> - {{ item.product.price }} $
+                </li>
+            {% empty %}
+                <p>Saqlangan mahsulotlar mavjud emas.</p>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
